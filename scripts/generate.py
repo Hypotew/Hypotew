@@ -12,9 +12,13 @@ import re
 import urllib.request
 
 USER = "Hypotew"
-# Du plus sombre au plus clair. Changer ces cinq couleurs change tout le profil.
-SHADES = ["#0e2a47", "#14508c", "#1f7fd6", "#4fb3ff", "#c4e6ff"]
-BG, EMPTY, TEXT, MUTED = "#050a12", "#0d1826", "#eef6ff", "#8ba3bd"
+# Dégradé de vKeep, de gauche à droite. Changer ces trois couleurs change tout le profil.
+GRADIENT = ["#3f6fd7", "#8864d8", "#d75767"]
+ACCENT = "#a98af0"
+BG, BORDER, EMPTY, TEXT, MUTED = "#0a0911", "#2d2547", "#1a1629", "#f4f1fb", "#9c95b3"
+LANG_COLORS = ["#4a7be6", "#e0606c", "#9168e4", "#ddd3f8", "#6f6390", "#3b3352"]
+# Cinq niveaux de luminosité du dégradé, définis dans chaque image par svg().
+SHADES = [f"url(#s{n})" for n in range(1, 6)]
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
@@ -54,9 +58,30 @@ LOG = [("Hypotew/MacTahoe-Spotlight", "MacTahoe-Spotlight : lanceur d'apps pour 
        ("Hypotew/Hypotew.github.io", "Portfolio : macOS dans le navigateur")]
 
 
-def cells(points, step, size):
-    """Un seul tracé pour une liste de carrés (x, y)."""
-    return "".join(f"M{x:g} {y:g}h{size:g}v{size:g}h-{size:g}z" for x, y in points)
+def mix(a, b, t):
+    pair = [[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (a, b)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(*pair))
+
+
+def hue(t, level=3):
+    """Couleur du dégradé à la position t (0 à 1), pour un niveau de 1 (sombre) à 5 (clair)."""
+    c = mix(GRADIENT[0], GRADIENT[1], t * 2) if t < .5 else mix(GRADIENT[1], GRADIENT[2], t * 2 - 1)
+    target, amount = {1: (BG, .68), 2: (BG, .36), 3: (BG, 0), 4: ("#ffffff", .22), 5: ("#ffffff", .74)}[level]
+    return mix(c, target, amount)
+
+
+def cells(points, step, size, width=None):
+    """Un seul tracé pour une liste de carrés arrondis (x, y)."""
+    r = round(size * .2, 1)
+    h, v = round((width or size) - 2 * r, 1), round(size - 2 * r, 1)
+    a = f"a{r:g} {r:g} 0 0 1 "
+    return "".join(f"M{x + r:g} {y:g}h{h:g}{a}{r:g} {r:g}v{v:g}{a}-{r:g} {r:g}h-{h:g}{a}-{r:g}-{r:g}v-{v:g}{a}{r:g}-{r:g}z" for x, y in points)
+
+
+def loop(name, hidden, seconds=16):
+    """Animation .name : les carrés arrivent, restent, repartent, puis recommencent."""
+    return (f"@keyframes {name}{{0%{{opacity:0;{hidden}}}7%,90%{{opacity:1;transform:none}}96%,100%{{opacity:0;{hidden}}}}}"
+            f".{name}{{animation:{name} {seconds}s cubic-bezier(.16,1,.3,1) infinite backwards}}")
 
 
 def font(weight):
@@ -66,12 +91,19 @@ def font(weight):
 
 def title(name, cmd, x=40, y=54):
     """En-tête commun : un carré, un nom, une commande."""
-    return (f'<path fill="{SHADES[3]}" d="{cells([(x, y - 17)], 1, 18)}"/>'
+    return (f'<path fill="{ACCENT}" d="{cells([(x, y - 17)], 1, 18)}"/>'
             f'<text x="{x + 32}" y="{y}" font-size="27" font-weight="700">{name}'
             f'<tspan class="m" dx="16" font-size="21" font-weight="400">{cmd}</tspan></text>')
 
 
-def svg(name, w, h, label, css, body):
+def svg(name, w, h, label, css, body, span=None):
+    """span : abscisses de début et de fin du dégradé."""
+    defs = ""
+    if span:
+        for n in range(1, 6):
+            stops = "".join(f'<stop offset="{t}" stop-color="{hue(t, n)}"/>' for t in (0, .5, 1))
+            defs += f'<linearGradient id="s{n}" gradientUnits="userSpaceOnUse" x1="{span[0]}" x2="{span[1]}">{stops}</linearGradient>'
+        defs = f"<defs>{defs}</defs>\n"
     doc = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">
 <style>
 {font(400)}{font(700)}
@@ -81,7 +113,7 @@ text{{font-family:{MONO};fill:{TEXT};white-space:pre}}
 {css}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
-<rect width="{w}" height="{h}" rx="14" fill="{BG}"/>
+{defs}<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
 {body}
 </svg>
 '''
@@ -94,8 +126,7 @@ def hero():
     css = ["@keyframes g{0%,91%,100%{transform:none}92%{transform:translateX(var(--a))}"
            "93.5%{transform:translateX(var(--b))}95%{transform:none}96%{transform:translateX(var(--b))}97%{transform:none}}",
            ".g{animation:g 7s 3s infinite}",
-           "@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y))}}",
-           ".f{animation:fly 1.3s cubic-bezier(.16,1,.3,1) backwards}"]
+           loop("f", "transform:translate(var(--x),var(--y))")]
     body, step = [], 7
     for band in range(14):
         groups = {}
@@ -111,22 +142,20 @@ def hero():
                       f'animation-delay:{rnd.uniform(.1, 1.1):.2f}s">{paths}</g>')
         body.append(f'<g class="g" style="--a:{amp}px;--b:{-amp // 2}px">{inner}</g>')
     # Nom : chaque carré tombe à sa place, puis une onde lumineuse le traverse.
-    css += ["@keyframes drop{from{opacity:0;transform:translateY(-70px)}}",
-            ".d{animation:drop .6s cubic-bezier(.16,1,.3,1) backwards}",
-            f"@keyframes wave{{0%,12%,100%{{fill:{SHADES[2]}}}5%{{fill:{SHADES[4]}}}}}",
-            f".w{{fill:{SHADES[2]};animation:wave 6s infinite backwards}}"]
+    css += [loop("d", "transform:translateY(-70px)"),
+            "@keyframes wave{5%{fill:#fff}12%{fill:var(--c)}}.w{fill:var(--c);animation:wave 6s infinite backwards}"]
     cx, p = 0, 16.4
     for ch in "HYPOTEX":
         for col in range(5):
             pts = [(478 + cx * p, 112 + r * p) for r in range(7) if FONT[ch][r][col] == "1"]
             body.append(f'<g class="d" style="animation-delay:{.7 + cx * .025:.2f}s">'
-                        f'<path class="w" style="animation-delay:{2.6 + cx * .04:.2f}s" d="{cells(pts, p, 14)}"/></g>')
+                        f'<path class="w" style="--c:{hue(cx / 40)};animation-delay:{2.6 + cx * .04:.2f}s" d="{cells(pts, p, 14)}"/></g>')
             cx += 1
         cx += 1
     css += [".t1,.t2{animation:in .6s 2s backwards}.t2{animation-delay:2.3s}"]
     body.append('<text class="t1" x="478" y="282" font-size="30" font-weight="700">Étudiant développeur à Epitech</text>'
                 '<text class="t2 m" x="478" y="322" font-size="24">C, Lua, 3D et jeu vidéo</text>')
-    svg("hero", 1200, 440, "Hypotex, étudiant développeur à Epitech", "\n".join(css), "\n".join(body))
+    svg("hero", 1200, 440, "Hypotex, étudiant développeur à Epitech", "\n".join(css), "\n".join(body), (80, 400))
 
 
 def get(url):
@@ -150,7 +179,8 @@ def fetch():
         raise SystemExit("Calendrier GitHub illisible : images existantes conservées.")
     user = api(f"/users/{USER}")
     repos = [r for r in api(f"/users/{USER}/repos?per_page=100") if not r["fork"]]
-    names = {r["full_name"] for r in repos} | {n for n, _ in LOG}
+    # Ce dépôt est exclu : le générateur fausserait la part de Python.
+    names = ({r["full_name"] for r in repos} | {n for n, _ in LOG}) - {f"{USER}/{USER}"}
     langs = {}
     for n in sorted(names):
         for lang, size in api(f"/repos/{n}/languages").items():
@@ -170,28 +200,31 @@ def about(d):
     rows = [(sha, text, f"{MONTHS[int(date[5:7]) - 1]} {date[:4]}") for date, sha, text in d["log"]]
     rows.append(("-------", "init : création du compte GitHub", d["since"]))
     css = ("@keyframes grow{from{transform:scaleY(0)}}.l{transform-origin:0 104px;animation:grow 1.6s .3s ease-out backwards}"
-           ".r{animation:in .5s backwards}@keyframes head{50%{opacity:.25}}.h{animation:head 1.8s 2.5s infinite}")
+           ".r{animation:in .5s backwards}@keyframes head{50%{opacity:.25}}.h{animation:head 1.8s 2.5s infinite}"
+           "@keyframes v{5%{fill:#fff}14%{fill:var(--c)}}.v{fill:var(--c);animation:v 4s infinite backwards}")
     end = 104 + (len(rows) - 1) * 48
-    body = [title("à propos", "git log --graph"), f'<path class="l" d="M49 104V{end}" stroke="{SHADES[1]}" stroke-width="4"/>']
+    body = [title("à propos", "git log --graph"), f'<path class="l" d="M49 104V{end}" stroke="url(#log)" stroke-width="4"/>',
+            f'<defs><linearGradient id="log" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="104" y2="{end}">' +
+            "".join(f'<stop offset="{t}" stop-color="{hue(t, 2)}"/>' for t in (0, .5, 1)) + "</linearGradient></defs>"]
     for i, (sha, text, when) in enumerate(rows):
         y = 104 + i * 48
-        dot = (f'<rect x="40" y="{y - 9}" width="18" height="18" fill="{BG}"/><rect class="h" x="41.500" y="{y - 7.5}" width="15" height="15" fill="{SHADES[4]}" stroke="{SHADES[3]}" stroke-width="3"/>'
-               if i == 0 else f'<path fill="{SHADES[3 if i < len(rows) - 1 else 1]}" d="{cells([(40, y - 9)], 1, 18)}"/>')
-        ref = f'<tspan font-weight="700" style="fill:{SHADES[3]}">(HEAD -&gt; main) </tspan>' if i == 0 else ""
+        dot = (f'<rect x="40" y="{y - 9}" width="18" height="18" fill="{BG}"/><rect class="h" x="41.500" y="{y - 7.5}" width="15" height="15" fill="#fff" stroke="{hue(0)}" stroke-width="3"/>'
+               if i == 0 else f'<path class="v" style="--c:{hue(i / (len(rows) - 1))};animation-delay:{2 + i * .25:.2f}s" d="{cells([(40, y - 9)], 1, 18)}"/>')
+        ref = f'<tspan font-weight="700" style="fill:{hue(0, 4)}">(HEAD -&gt; main) </tspan>' if i == 0 else ""
         body.append(f'<g class="r" style="animation-delay:{.4 + i * .22:.2f}s">{dot}<text x="84" y="{y + 7}" font-size="21"><tspan class="m">{sha}  </tspan>{ref}'
                     f'<tspan font-weight="700">{html.escape(text)}</tspan></text><text class="m" x="1160" y="{y + 7}" font-size="19" text-anchor="end">{when}</text></g>')
     svg("about", 1200, end + 44, "À propos : derniers travaux de Hypotex", css, "\n".join(body))
 
 
 def stats(d):
-    css = ("@keyframes drop{from{opacity:0;transform:translateY(-50px)}}.b{animation:drop .5s cubic-bezier(.16,1,.3,1) backwards}"
+    css = (loop("b", "transform:translateY(-50px)") +
            "@keyframes pop{from{opacity:0;transform:translateY(12px)}}.q{animation:pop .5s backwards}")
     body = [title("stats", "échelle log")]
     for i, (name, n) in enumerate(d["stats"]):
         x, h = 40 + i * 142, max(1, round(math.log2(n + 1) * 1.6))
         for k in range(h):
             shade = SHADES[4] if k == h - 1 else SHADES[1 + (k * 3) // h]
-            body.append(f'<path class="b" style="animation-delay:{.2 + i * .12 + k * .06:.2f}s" fill="{shade}" d="{cells([(x + c * 19, 292 - k * 14) for c in range(5)], 1, 12)}"/>'.replace("h12v12h-12z", "h17v12h-17z"))
+            body.append(f'<path class="b" style="animation-delay:{.2 + i * .12 + k * .06:.2f}s" fill="{shade}" d="{cells([(x + c * 19, 292 - k * 14) for c in range(5)], 1, 12, 17)}"/>')
         body.append(f'<g class="q" style="animation-delay:{.5 + i * .12 + h * .06:.2f}s"><text x="{x + 46}" y="{282 - (h - 1) * 14}" font-size="25" font-weight="700" text-anchor="middle">{n}</text></g>'
                     f'<text class="m" x="{x + 46}" y="336" font-size="20" text-anchor="middle">{name}</text>')
     # Langages : 100 carrés, 1 carré = 1 %
@@ -204,7 +237,7 @@ def stats(d):
     exact = [math.floor(p) for _, p in parts]
     for i in sorted(range(len(parts)), key=lambda i: exact[i] - parts[i][1])[:100 - sum(exact)]:
         exact[i] += 1
-    colors, n = [SHADES[2], SHADES[4], SHADES[3], SHADES[1], "#5f7fa3", "#26384c"], 0
+    colors, n = LANG_COLORS, 0
     for i, ((name, _), pct) in enumerate(zip(parts, exact)):
         rows = {}
         for c in range(n, n + pct):
@@ -215,7 +248,7 @@ def stats(d):
         y = 101 + i * 41
         body.append(f'<g class="q" style="animation-delay:{.8 + i * .12:.2f}s"><path fill="{colors[i]}" d="{cells([(918, y - 15)], 1, 16)}"/><text x="946" y="{y}" font-size="21" font-weight="700">{html.escape(name)}</text>'
                     f'<text class="m" x="1160" y="{y}" font-size="21" text-anchor="end">{pct} %</text></g>')
-    svg("stats", 1200, 366, "Statistiques et langages", css, "\n".join(body))
+    svg("stats", 1200, 366, "Statistiques et langages", css, "\n".join(body), (40, 560))
 
 
 def streaks(days):
@@ -248,10 +281,9 @@ def year(d):
             labels += f'<text class="m" x="{x0 + n // 7 * p:g}" y="{y0 - 12}" font-size="16">{MONTHS[day.month - 1]}</text>'
     for r, name in ((1, "lun"), (3, "mer"), (5, "ven")):
         labels += f'<text class="m" x="40" y="{y0 + r * p + 13:g}" font-size="16">{name}</text>'
-    css = ["@keyframes pop{from{opacity:0;transform:translateY(-60px)}}",
-           ".c{animation:pop .7s cubic-bezier(.16,1,.3,1) backwards}",
+    css = [loop("c", "transform:translateY(-60px)"), loop("k", ""),
            "@keyframes scan{0%,9%,100%{opacity:1}4%{opacity:.35}}.s{animation:scan 6s infinite backwards}",
-           ".k{animation:in .6s 2.2s backwards}.n{animation:in .6s 1.4s backwards}"]
+           ".n{animation:in .6s 1.4s backwards}"]
     body = [title("contributions", "une année de carrés"), labels]
     for c, items in sorted(cols.items()):
         by = {}
@@ -262,25 +294,25 @@ def year(d):
         body.append(f'<path fill="{EMPTY}" d="{off}"/>' if off else "")
         if lit:
             body.append(f'<g class="c" style="animation-delay:{.3 + c * .03:.2f}s"><g class="s" style="animation-delay:{3 + c * .05:.2f}s">{lit}</g></g>')
-    body.append(f'<path class="k" fill="none" stroke="#fff" stroke-width="2" d="{cells(ring, p, 16)}"/>')
+    body.append(f'<path class="k" style="animation-delay:1.8s" fill="none" stroke="#fff" stroke-width="2" d="{cells(ring, p, 16)}"/>')
     fmt = lambda day: f"{day.day} {MONTHS[day.month - 1]}"
     plural = lambda n: f"{n} jour{'s' if n > 1 else ''}"
     span = ""
     if best:
         a, b = best[0], best[-1]
         span = f" : {a.day} - {fmt(b)}" if a.month == b.month else f" : {fmt(a)} - {fmt(b)}"
-    side = [(str(total), "en un an", SHADES[3]), (plural(now), "série en cours", TEXT),
+    side = [(str(total), "en un an", ACCENT), (plural(now), "série en cours", TEXT),
             (plural(len(best)), "record" + span, TEXT)]
     for i, (big, small, color) in enumerate(side):
         body.append(f'<g class="n"><text x="988" y="{62 + i * 68}" font-size="27" font-weight="700" style="fill:{color}">{big}</text>'
                     f'<text class="m" x="988" y="{85 + i * 68}" font-size="16">{small}</text></g>')
-    svg("year", 1200, 256, f"{total} contributions en un an", "\n".join(css), "\n".join(body))
+    svg("year", 1200, 256, f"{total} contributions en un an", "\n".join(css), "\n".join(body), (84, 960))
 
 
 def projects():
+    svg("projects", 1200, 88, "Projets", "", title("projets", "gh repo list"))
     for k, (slug, name, desc, tech, icon) in enumerate(PROJECTS):
-        css = ("@keyframes b{from{opacity:0;transform:translate(var(--x),var(--y))}}"
-               ".b{animation:b 1s cubic-bezier(.16,1,.3,1) backwards}.t{animation:in .6s .9s backwards}"
+        css = (loop("b", "transform:translate(var(--x),var(--y))", 14 + k) + ".t{animation:in .6s .9s backwards}"
                "@keyframes p{0%,14%,100%{opacity:1}7%{opacity:.4}}.p{animation:p 5s infinite backwards}")
         rnd, body = random.Random(k), []
         for diag in range(17):
@@ -294,21 +326,21 @@ def projects():
                 body.append(f'<g class="b" style="--x:{rnd.randrange(-60, 60)}px;--y:{rnd.randrange(-60, 60)}px;animation-delay:{.2 + diag * .05:.2f}s">'
                             f'<g class="p" style="animation-delay:{2.5 + k * .6 + diag * .06:.2f}s">{inner}</g></g>')
         lines = "".join(f'<text x="186" y="{102 + i * 28}" font-size="19">{html.escape(d)}</text>' for i, d in enumerate(desc))
-        body.append(f'<g class="t"><text x="186" y="64" font-size="28" font-weight="700" style="fill:{SHADES[3]}">{name}</text>'
+        body.append(f'<g class="t"><text x="186" y="64" font-size="28" font-weight="700" style="fill:{ACCENT}">{name}</text>'
                     f'{lines}<text class="m" x="186" y="168" font-size="18">{tech}</text></g>')
-        svg(slug, 590, 208, f"{name} : {' '.join(desc)}", css, "\n".join(body))
+        svg(slug, 590, 208, f"{name} : {' '.join(desc)}", css, "\n".join(body), (32, 158))
 
 
 def stack():
     icons = json.loads((ROOT / "scripts/icons.json").read_text())
     css = ("@keyframes up{from{opacity:0;transform:translateY(24px)}}.u{animation:up .5s cubic-bezier(.16,1,.3,1) backwards}"
-           f"@keyframes lit{{0%,10%,100%{{fill:{SHADES[3]}}}5%{{fill:#fff}}}}.i{{fill:{SHADES[3]};animation:lit 7s infinite backwards}}")
+           "@keyframes lit{5%{fill:#fff}10%{fill:var(--c)}}.i{fill:var(--c);animation:lit 7s infinite backwards}")
     body = [title("stack", f"ls ~/stack | wc -l  {len(STACK)}")]
     for i, (icon, name) in enumerate(STACK):
         row, col = divmod(i, 7)
         x, y = 40 + col * 161 + (80 if row else 0), 84 + row * 132
         body.append(f'<g class="u" style="animation-delay:{.2 + i * .07:.2f}s"><rect x="{x}" y="{y}" width="154" height="120" rx="8" fill="{EMPTY}"/>'
-                    f'<path class="i" style="animation-delay:{2 + i * .15:.2f}s" transform="translate({x + 55} {y + 20}) scale(1.833)" d="{icons[icon]}"/>'
+                    f'<path class="i" style="--c:{hue((x - 40) / 966, 4)};animation-delay:{2 + i * .15:.2f}s" transform="translate({x + 55} {y + 20}) scale(1.833)" d="{icons[icon]}"/>'
                     f'<text x="{x + 77}" y="{y + 98}" font-size="19" font-weight="700" text-anchor="middle">{name}</text></g>')
     svg("stack", 1200, 368, "Stack : " + ", ".join(n for _, n in STACK), css, "\n".join(body))
 
@@ -316,12 +348,12 @@ def stack():
 def push(d):
     css = (".a{animation:in .3s .3s backwards}.o{animation:in .3s .9s backwards}.e{animation:in .4s 3.1s backwards}"
            "@keyframes sq{0%{opacity:.12}3%,90%{opacity:1}96%,100%{opacity:.12}}.x{animation:sq 9s infinite backwards}")
-    body = [f'<text class="a" x="40" y="58" font-size="27" font-weight="700"><tspan style="fill:{SHADES[3]}">$</tspan> git push origin main</text>'
+    body = [f'<text class="a" x="40" y="58" font-size="27" font-weight="700"><tspan style="fill:{ACCENT}">$</tspan> git push origin main</text>'
             f'<text class="o m" x="40" y="96" font-size="21">Writing objects: 100% ({d["total"]}/{d["total"]}), done.</text>']
     for i in range(44):
-        shade = SHADES[2] if i < 30 else SHADES[3] if i < 39 else SHADES[4]
+        shade = hue(i / 43)
         body.append(f'<path class="x" style="animation-delay:{1 + i * .045:.2f}s" fill="{shade}" d="{cells([(40 + i * 19, 122)], 1, 16)}"/>')
-    body.append(f'<text class="e" x="1160" y="137" font-size="20" text-anchor="end" style="fill:{SHADES[3]}">À bientôt !</text>')
+    body.append(f'<text class="e" x="1160" y="137" font-size="20" text-anchor="end" style="fill:{hue(1, 4)}">À bientôt !</text>')
     svg("push", 1200, 172, "git push origin main", css, "\n".join(body))
 
 

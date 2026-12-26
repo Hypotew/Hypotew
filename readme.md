@@ -2,6 +2,8 @@
 
 <img src="./assets/about.svg" alt="À propos : MacTahoe-Spotlight, vKeep, Polyglint, RadioVision 3D et mon portfolio, sous forme de git log." width="100%">
 
+<img src="./assets/projects.svg" alt="Projets" width="100%">
+
 <p align="center">
   <a href="https://github.com/Hypotew/vKeep"><img src="./assets/vkeep.svg" width="415" alt="vKeep : verrou de console Linux qui photographie les intrus. C++, PAM, Discord."></a>
   <a href="https://github.com/Xouh-Team/RadioVision-3D"><img src="./assets/radiovision.svg" width="415" alt="RadioVision 3D : l'évolution d'une tumeur en 3D, expliquée aux patients. React, Three.js."></a>
