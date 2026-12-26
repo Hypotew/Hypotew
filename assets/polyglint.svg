@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 208" role="img" aria-label="Polyglint : Un seul style de code pour Python, JavaScript et Lua.">
+<style>
+text{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;fill:#eef6ff;white-space:pre}
+.m{fill:#8ba3bd}
+@keyframes in{from{opacity:0}}
+@keyframes b{from{opacity:0;transform:translate(var(--x),var(--y))}}.b{animation:b 1s cubic-bezier(.16,1,.3,1) backwards}.t{animation:in .6s .9s backwards}@keyframes p{0%,14%,100%{opacity:1}7%{opacity:.4}}.p{animation:p 5s infinite backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="590" height="208" rx="14" fill="#050a12"/>
+<g class="b" style="--x:50px;--y:48px;animation-delay:0.40s"><g class="p" style="animation-delay:3.94s"><path fill="#4fb3ff" d="M32 98h12v12h-12z"/></g></g>
+<g class="b" style="--x:-53px;--y:-49px;animation-delay:0.45s"><g class="p" style="animation-delay:4.00s"><path fill="#4fb3ff" d="M32 112h12v12h-12z"/></g></g>
+<g class="b" style="--x:-50px;--y:-14px;animation-delay:0.50s"><g class="p" style="animation-delay:4.06s"><path fill="#4fb3ff" d="M46 112h12v12h-12z"/></g></g>
+<g class="b" style="--x:46px;--y:-39px;animation-delay:0.55s"><g class="p" style="animation-delay:4.12s"><path fill="#4fb3ff" d="M46 126h12v12h-12z"/></g></g>
+<g class="b" style="--x:34px;--y:43px;animation-delay:0.60s"><g class="p" style="animation-delay:4.18s"><path fill="#4fb3ff" d="M60 126h12v12h-12z"/></g></g>
+<g class="b" style="--x:25px;--y:49px;animation-delay:0.65s"><g class="p" style="animation-delay:4.24s"><path fill="#1f7fd6" d="M88 112h12v12h-12zM74 126h12v12h-12zM60 140h12v12h-12z"/><path fill="#4fb3ff" d="M116 84h12v12h-12zM102 98h12v12h-12z"/><path fill="#c4e6ff" d="M144 56h12v12h-12zM130 70h12v12h-12z"/></g></g>
+<g class="b" style="--x:-21px;--y:-28px;animation-delay:0.70s"><g class="p" style="animation-delay:4.30s"><path fill="#1f7fd6" d="M102 112h12v12h-12zM88 126h12v12h-12zM74 140h12v12h-12z"/><path fill="#4fb3ff" d="M130 84h12v12h-12zM116 98h12v12h-12z"/><path fill="#c4e6ff" d="M144 70h12v12h-12z"/></g></g>
+<g class="t"><text x="186" y="64" font-size="28" font-weight="700" style="fill:#4fb3ff">Polyglint</text><text x="186" y="102" font-size="19">Un seul style de code pour</text><text x="186" y="130" font-size="19">Python, JavaScript et Lua.</text><text class="m" x="186" y="168" font-size="18">Python · CLI</text></g>
+</svg>

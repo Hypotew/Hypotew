@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 208" role="img" aria-label="vKeep : Verrou de console Linux qui photographie les intrus.">
+<style>
+text{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;fill:#eef6ff;white-space:pre}
+.m{fill:#8ba3bd}
+@keyframes in{from{opacity:0}}
+@keyframes b{from{opacity:0;transform:translate(var(--x),var(--y))}}.b{animation:b 1s cubic-bezier(.16,1,.3,1) backwards}.t{animation:in .6s .9s backwards}@keyframes p{0%,14%,100%{opacity:1}7%{opacity:.4}}.p{animation:p 5s infinite backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="590" height="208" rx="14" fill="#050a12"/>
+<g class="b" style="--x:48px;--y:-11px;animation-delay:0.30s"><g class="p" style="animation-delay:2.62s"><path fill="#4fb3ff" d="M60 42h12v12h-12zM46 56h12v12h-12z"/></g></g>
+<g class="b" style="--x:37px;--y:53px;animation-delay:0.35s"><g class="p" style="animation-delay:2.68s"><path fill="#1f7fd6" d="M32 84h12v12h-12z"/><path fill="#4fb3ff" d="M74 42h12v12h-12zM60 56h12v12h-12zM46 70h12v12h-12z"/></g></g>
+<g class="b" style="--x:-7px;--y:-55px;animation-delay:0.40s"><g class="p" style="animation-delay:2.74s"><path fill="#1f7fd6" d="M46 84h12v12h-12zM32 98h12v12h-12z"/><path fill="#4fb3ff" d="M88 42h12v12h-12z"/></g></g>
+<g class="b" style="--x:-27px;--y:5px;animation-delay:0.45s"><g class="p" style="animation-delay:2.80s"><path fill="#1f7fd6" d="M60 84h12v12h-12zM46 98h12v12h-12zM32 112h12v12h-12z"/><path fill="#4fb3ff" d="M102 42h12v12h-12z"/></g></g>
+<g class="b" style="--x:2px;--y:-9px;animation-delay:0.50s"><g class="p" style="animation-delay:2.86s"><path fill="#1f7fd6" d="M74 84h12v12h-12zM60 98h12v12h-12zM46 112h12v12h-12zM32 126h12v12h-12z"/><path fill="#4fb3ff" d="M116 42h12v12h-12z"/></g></g>
+<g class="b" style="--x:57px;--y:40px;animation-delay:0.55s"><g class="p" style="animation-delay:2.92s"><path fill="#1f7fd6" d="M88 84h12v12h-12zM74 98h12v12h-12zM60 112h12v12h-12zM46 126h12v12h-12zM32 140h12v12h-12z"/><path fill="#4fb3ff" d="M116 56h12v12h-12z"/></g></g>
+<g class="b" style="--x:46px;--y:-22px;animation-delay:0.60s"><g class="p" style="animation-delay:2.98s"><path fill="#14508c" d="M32 154h12v12h-12z"/><path fill="#1f7fd6" d="M102 84h12v12h-12zM74 112h12v12h-12zM60 126h12v12h-12zM46 140h12v12h-12z"/><path fill="#4fb3ff" d="M130 56h12v12h-12z"/><path fill="#c4e6ff" d="M88 98h12v12h-12z"/></g></g>
+<g class="b" style="--x:1px;--y:-15px;animation-delay:0.65s"><g class="p" style="animation-delay:3.04s"><path fill="#14508c" d="M46 154h12v12h-12z"/><path fill="#1f7fd6" d="M116 84h12v12h-12zM102 98h12v12h-12zM74 126h12v12h-12zM60 140h12v12h-12z"/><path fill="#4fb3ff" d="M130 70h12v12h-12z"/><path fill="#c4e6ff" d="M88 112h12v12h-12z"/></g></g>
+<g class="b" style="--x:14px;--y:54px;animation-delay:0.70s"><g class="p" style="animation-delay:3.10s"><path fill="#14508c" d="M60 154h12v12h-12z"/><path fill="#1f7fd6" d="M130 84h12v12h-12zM116 98h12v12h-12zM102 112h12v12h-12zM74 140h12v12h-12z"/><path fill="#c4e6ff" d="M88 126h12v12h-12z"/></g></g>
+<g class="b" style="--x:56px;--y:-33px;animation-delay:0.75s"><g class="p" style="animation-delay:3.16s"><path fill="#14508c" d="M74 154h12v12h-12z"/><path fill="#1f7fd6" d="M144 84h12v12h-12zM130 98h12v12h-12zM116 112h12v12h-12zM88 140h12v12h-12z"/><path fill="#c4e6ff" d="M102 126h12v12h-12z"/></g></g>
+<g class="b" style="--x:4px;--y:-43px;animation-delay:0.80s"><g class="p" style="animation-delay:3.22s"><path fill="#14508c" d="M88 154h12v12h-12z"/><path fill="#1f7fd6" d="M144 98h12v12h-12zM130 112h12v12h-12zM102 140h12v12h-12z"/><path fill="#c4e6ff" d="M116 126h12v12h-12z"/></g></g>
+<g class="b" style="--x:-24px;--y:-43px;animation-delay:0.85s"><g class="p" style="animation-delay:3.28s"><path fill="#14508c" d="M102 154h12v12h-12z"/><path fill="#1f7fd6" d="M144 112h12v12h-12zM130 126h12v12h-12zM116 140h12v12h-12z"/></g></g>
+<g class="b" style="--x:36px;--y:-48px;animation-delay:0.90s"><g class="p" style="animation-delay:3.34s"><path fill="#14508c" d="M116 154h12v12h-12z"/><path fill="#1f7fd6" d="M144 126h12v12h-12zM130 140h12v12h-12z"/></g></g>
+<g class="b" style="--x:19px;--y:42px;animation-delay:0.95s"><g class="p" style="animation-delay:3.40s"><path fill="#14508c" d="M130 154h12v12h-12z"/><path fill="#1f7fd6" d="M144 140h12v12h-12z"/></g></g>
+<g class="b" style="--x:-28px;--y:56px;animation-delay:1.00s"><g class="p" style="animation-delay:3.46s"><path fill="#14508c" d="M144 154h12v12h-12z"/></g></g>
+<g class="t"><text x="186" y="64" font-size="28" font-weight="700" style="fill:#4fb3ff">vKeep</text><text x="186" y="102" font-size="19">Verrou de console Linux qui</text><text x="186" y="130" font-size="19">photographie les intrus.</text><text class="m" x="186" y="168" font-size="18">C++ · PAM · Discord</text></g>
+</svg>

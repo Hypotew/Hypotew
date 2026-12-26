@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" role="img" aria-label="Stack technique">
+<style>
+text{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;fill:#eef6ff;white-space:pre}
+.m{fill:#8ba3bd}
+@keyframes in{from{opacity:0}}
+.r{animation:in .6s backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="240" rx="14" fill="#050a12"/>
+<g class="r" style="animation-delay:0.2s"><path fill="#14508c" d="M40 43h18v18h-18z"/><text class="m" x="76" y="60" font-size="24">langages</text><text x="270" y="60" font-size="24">C  C++  Lua  Python  JavaScript  Java</text></g>
+<g class="r" style="animation-delay:0.4s"><path fill="#1f7fd6" d="M40 89h18v18h-18z"/><text class="m" x="76" y="106" font-size="24">web et 3D</text><text x="270" y="106" font-size="24">React  Three.js  Blender</text></g>
+<g class="r" style="animation-delay:0.6s"><path fill="#4fb3ff" d="M40 135h18v18h-18z"/><text class="m" x="76" y="152" font-size="24">jeu vidéo</text><text x="270" y="152" font-size="24">Unreal Engine  Source Engine</text></g>
+<g class="r" style="animation-delay:0.8s"><path fill="#c4e6ff" d="M40 181h18v18h-18z"/><text class="m" x="76" y="198" font-size="24">système</text><text x="270" y="198" font-size="24">Arch Linux  Hyprland</text></g>
+</svg>

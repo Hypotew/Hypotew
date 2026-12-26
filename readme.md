@@ -1,38 +1,16 @@
-# 👋 Salut, moi c'est Hypotex
+<img src="./assets/hero.svg" alt="Hypotex, étudiant développeur à Epitech. C, Lua, 3D et jeu vidéo." width="100%">
 
-## ✨ À propos
-- 🎯 Étudiant à Epitech
-- 🧠 Je code surtout en **C** et **Lua**
-- 🎮 Intéressé par le game dev (Unreal / Source)
+<p align="center">
+  <a href="https://github.com/Hypotew/vKeep"><img src="./assets/vkeep.svg" width="415" alt="vKeep : verrou de console Linux qui photographie les intrus. C++, PAM, Discord."></a>
+  <a href="https://github.com/Xouh-Team/RadioVision-3D"><img src="./assets/radiovision.svg" width="415" alt="RadioVision 3D : l'évolution d'une tumeur en 3D, expliquée aux patients. React, Three.js."></a>
+  <a href="https://github.com/Hypotew/Polyglint"><img src="./assets/polyglint.svg" width="415" alt="Polyglint : un seul style de code pour Python, JavaScript et Lua. Python, CLI."></a>
+  <a href="https://github.com/Hypotew/Hypotew.github.io"><img src="./assets/portfolio.svg" width="415" alt="Portfolio : mon site, conçu comme un bureau macOS. React, Three.js."></a>
+</p>
 
----
+<img src="./assets/year.svg" alt="Mes contributions GitHub sur un an" width="100%">
 
-## 🧰 Stack
-![C](https://img.shields.io/badge/C-000?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-000?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Lua](https://img.shields.io/badge/Lua-000?style=for-the-badge&logo=lua&logoColor=white)
-![Java](https://img.shields.io/badge/Java-000?style=for-the-badge&logo=openjdk&logoColor=white)
-![React](https://img.shields.io/badge/React-000?style=for-the-badge&logo=react&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-000?style=for-the-badge&logo=blender&logoColor=white)
-![Arch Linux](https://img.shields.io/badge/Arch%20Linux-000?style=for-the-badge&logo=archlinux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland-000?style=for-the-badge&logo=wayland&logoColor=white)
-![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-000?style=for-the-badge&logo=unrealengine&logoColor=white)
-![Source Engine](https://img.shields.io/badge/Source%20Engine-000?style=for-the-badge&logo=valve&logoColor=white)
+<img src="./assets/stack.svg" alt="Stack. Langages : C, C++, Lua, Python, JavaScript, Java. Web et 3D : React, Three.js, Blender. Jeu vidéo : Unreal Engine, Source Engine. Système : Arch Linux, Hyprland." width="100%">
 
----
-
-## 📌 Projets
-- 💖​ **RadioVision 3D** — RadioVision est une application web de visualisation médicale 3D  
-  ➜ lien : https://xouh-team.github.io/RadioVision-3D/
-- 📁 **Portfolio** — Mon Portfolio dans un style MacOS  
-  ➜ lien : https://hypotew.github.io/
-
----
-
-## 🏆 Trophées
-![Trophies](https://github-profile-trophy.vercel.app/?username=hypotew)
-
----
-
-⭐️ Merci d'être passé sur mon profil !
+<p align="center">
+  <a href="https://hypotew.github.io/"><b>Visiter mon portfolio</b></a> · <a href="https://xouh-team.github.io/RadioVision-3D/"><b>Essayer RadioVision 3D</b></a>
+</p>
