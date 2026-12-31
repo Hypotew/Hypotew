@@ -22,7 +22,7 @@ SHADES = [f"url(#s{n})" for n in range(1, 6)]
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
-MONTHS = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MONO = ('JB,ui-monospace,"JetBrains Mono",SFMono-Regular,"SF Mono",Menlo,Consolas,'
         '"DejaVu Sans Mono","Liberation Mono",monospace')
 
@@ -38,24 +38,24 @@ FONT = {
 
 # Les chiffres des icônes sont des niveaux de SHADES (1 à 5).
 PROJECTS = [
-    ("vkeep", "vKeep", ["Verrou de console Linux qui", "photographie les intrus."], "C++ · PAM · Discord",
+    ("vkeep", "vKeep", ["Linux console lock that", "takes photos of intruders."], "C++ · PAM · Discord",
      ["..44444..", ".44...44.", ".4.....4.", "333333333", "333353333", "333353333", "333355533", "333333333", "222222222"]),
-    ("radiovision", "RadioVision 3D", ["L'évolution d'une tumeur en 3D,", "expliquée aux patients."], "React · Three.js",
+    ("radiovision", "RadioVision 3D", ["Tumor progression in 3D,", "made clear for patients."], "React · Three.js",
      ["...333...", ".3344433.", ".3455443.", "334554433", "334444333", "233443332", ".2333332.", ".2223222.", "...222..."]),
-    ("polyglint", "Polyglint", ["Un seul style de code pour", "Python, JavaScript et Lua."], "Python · CLI",
+    ("polyglint", "Polyglint", ["One code style for Python,", "JavaScript and Lua."], "Python · CLI",
      [".........", "........5", ".......55", "......44.", "4....44..", "44..33...", ".4433....", "..33.....", "........."]),
-    ("portfolio", "Portfolio", ["Mon site, conçu comme un", "bureau macOS."], "React · Three.js",
+    ("portfolio", "Portfolio", ["My website, designed as", "a macOS desktop."], "React · Three.js",
      ["222222222", "253423222", "222222222", "3.......3", "3.444...3", "3.444.4.3", "3.....4.3", "3.......3", "333333333"]),
 ]
 STACK = [("c", "C"), ("cplusplus", "C++"), ("lua", "Lua"), ("python", "Python"), ("javascript", "JavaScript"),
          ("openjdk", "Java"), ("react", "React"), ("threedotjs", "Three.js"), ("blender", "Blender"),
          ("unrealengine", "Unreal"), ("valve", "Source"), ("archlinux", "Arch"), ("hyprland", "Hyprland")]
 # Dépôts du journal : (dépôt, texte)
-LOG = [("Hypotew/MacTahoe-Spotlight", "MacTahoe-Spotlight : lanceur d'apps pour GNOME"),
-       ("Hypotew/vKeep", "vKeep : attraper les intrus en console"),
-       ("Hypotew/Polyglint", "Polyglint : un style, trois langages"),
-       ("Xouh-Team/RadioVision-3D", "RadioVision 3D : rendre la radiothérapie lisible"),
-       ("Hypotew/Hypotew.github.io", "Portfolio : macOS dans le navigateur")]
+LOG = [("Hypotew/MacTahoe-Spotlight", "MacTahoe-Spotlight: app launcher for GNOME"),
+       ("Hypotew/vKeep", "vKeep: catching intruders at the console"),
+       ("Hypotew/Polyglint", "Polyglint: one style, three languages"),
+       ("Xouh-Team/RadioVision-3D", "RadioVision 3D: making radiotherapy easy to follow"),
+       ("Hypotew/Hypotew.github.io", "Portfolio: macOS in the browser")]
 
 
 def mix(a, b, t):
@@ -153,9 +153,9 @@ def hero():
             cx += 1
         cx += 1
     css += [".t1,.t2{animation:in .6s 2s backwards}.t2{animation-delay:2.3s}"]
-    body.append('<text class="t1" x="478" y="282" font-size="30" font-weight="700">Étudiant développeur à Epitech</text>'
-                '<text class="t2 m" x="478" y="322" font-size="24">C, Lua, 3D et jeu vidéo</text>')
-    svg("hero", 1200, 440, "Hypotex, étudiant développeur à Epitech", "\n".join(css), "\n".join(body), (80, 400))
+    body.append('<text class="t1" x="478" y="282" font-size="30" font-weight="700">Software student at Epitech</text>'
+                '<text class="t2 m" x="478" y="322" font-size="24">C, Lua, 3D and game dev</text>')
+    svg("hero", 1200, 440, "Hypotex, software student at Epitech", "\n".join(css), "\n".join(body), (80, 400))
 
 
 def get(url):
@@ -190,20 +190,20 @@ def fetch():
         c = api(f"/repos/{n}/commits?per_page=1")[0]
         log.append((c["commit"]["committer"]["date"][:10], c["sha"][:7], text))
     count = lambda q: api(f"/search/{q}&per_page=1")["total_count"]
-    stats = [("commits", count(f"commits?q=author:{USER}")), ("PR", count(f"issues?q=author:{USER}+type:pr")),
-             ("issues", count(f"issues?q=author:{USER}+type:issue")), ("dépôts", user["public_repos"])]
+    stats = [("commits", count(f"commits?q=author:{USER}")), ("PRs", count(f"issues?q=author:{USER}+type:pr")),
+             ("issues", count(f"issues?q=author:{USER}+type:issue")), ("repos", user["public_repos"])]
     return {"days": days, "total": int(total[1].replace(",", "")), "langs": langs,
             "log": sorted(log, reverse=True), "stats": stats, "since": user["created_at"][:4]}
 
 
 def about(d):
     rows = [(sha, text, f"{MONTHS[int(date[5:7]) - 1]} {date[:4]}") for date, sha, text in d["log"]]
-    rows.append(("-------", "init : création du compte GitHub", d["since"]))
+    rows.append(("-------", "init: joined GitHub", d["since"]))
     css = ("@keyframes grow{from{transform:scaleY(0)}}.l{transform-origin:0 104px;animation:grow 1.6s .3s ease-out backwards}"
            ".r{animation:in .5s backwards}@keyframes head{50%{opacity:.25}}.h{animation:head 1.8s 2.5s infinite}"
            "@keyframes v{5%{fill:#fff}14%{fill:var(--c)}}.v{fill:var(--c);animation:v 4s infinite backwards}")
     end = 104 + (len(rows) - 1) * 48
-    body = [title("à propos", "git log --graph"), f'<path class="l" d="M49 104V{end}" stroke="url(#log)" stroke-width="4"/>',
+    body = [title("about", "git log --graph"), f'<path class="l" d="M49 104V{end}" stroke="url(#log)" stroke-width="4"/>',
             f'<defs><linearGradient id="log" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="104" y2="{end}">' +
             "".join(f'<stop offset="{t}" stop-color="{hue(t, 2)}"/>' for t in (0, .5, 1)) + "</linearGradient></defs>"]
     for i, (sha, text, when) in enumerate(rows):
@@ -213,13 +213,13 @@ def about(d):
         ref = f'<tspan font-weight="700" style="fill:{hue(0, 4)}">(HEAD -&gt; main) </tspan>' if i == 0 else ""
         body.append(f'<g class="r" style="animation-delay:{.4 + i * .22:.2f}s">{dot}<text x="84" y="{y + 7}" font-size="21"><tspan class="m">{sha}  </tspan>{ref}'
                     f'<tspan font-weight="700">{html.escape(text)}</tspan></text><text class="m" x="1160" y="{y + 7}" font-size="19" text-anchor="end">{when}</text></g>')
-    svg("about", 1200, end + 44, "À propos : derniers travaux de Hypotex", css, "\n".join(body))
+    svg("about", 1200, end + 44, "About: latest work by Hypotex", css, "\n".join(body))
 
 
 def stats(d):
     css = (loop("b", "transform:translateY(-50px)") +
            "@keyframes pop{from{opacity:0;transform:translateY(12px)}}.q{animation:pop .5s backwards}")
-    body = [title("stats", "échelle log")]
+    body = [title("stats", "log scale")]
     for i, (name, n) in enumerate(d["stats"]):
         x, h = 40 + i * 142, max(1, round(math.log2(n + 1) * 1.6))
         for k in range(h):
@@ -228,12 +228,12 @@ def stats(d):
         body.append(f'<g class="q" style="animation-delay:{.5 + i * .12 + h * .06:.2f}s"><text x="{x + 46}" y="{282 - (h - 1) * 14}" font-size="25" font-weight="700" text-anchor="middle">{n}</text></g>'
                     f'<text class="m" x="{x + 46}" y="336" font-size="20" text-anchor="middle">{name}</text>')
     # Langages : 100 carrés, 1 carré = 1 %
-    body.append(title("langages", "1 carré = 1 %", 640))
+    body.append(title("languages", "1 square = 1%", 640))
     top = sorted(d["langs"].items(), key=lambda kv: -kv[1])
     whole = sum(v for _, v in top)
     parts = [(k, 100 * v / whole) for k, v in top[:5]]
     if len(top) > 5:
-        parts.append(("Autres", 100 - sum(p for _, p in parts)))
+        parts.append(("Other", 100 - sum(p for _, p in parts)))
     exact = [math.floor(p) for _, p in parts]
     for i in sorted(range(len(parts)), key=lambda i: exact[i] - parts[i][1])[:100 - sum(exact)]:
         exact[i] += 1
@@ -247,8 +247,8 @@ def stats(d):
             body.append(f'<path class="b" style="animation-delay:{.3 + (9 - row) * .1:.1f}s" fill="{colors[i]}" d="{cells(pts, 1, 21)}"/>')
         y = 101 + i * 41
         body.append(f'<g class="q" style="animation-delay:{.8 + i * .12:.2f}s"><path fill="{colors[i]}" d="{cells([(918, y - 15)], 1, 16)}"/><text x="946" y="{y}" font-size="21" font-weight="700">{html.escape(name)}</text>'
-                    f'<text class="m" x="1160" y="{y}" font-size="21" text-anchor="end">{pct} %</text></g>')
-    svg("stats", 1200, 366, "Statistiques et langages", css, "\n".join(body), (40, 560))
+                    f'<text class="m" x="1160" y="{y}" font-size="21" text-anchor="end">{pct}%</text></g>')
+    svg("stats", 1200, 366, "Stats and languages", css, "\n".join(body), (40, 560))
 
 
 def streaks(days):
@@ -279,12 +279,12 @@ def year(d):
             ring.append((x0 + n // 7 * p - 1, y0 + n % 7 * p - 1))
         if day.day <= 7 and n % 7 == 0 and n // 7 < 51:
             labels += f'<text class="m" x="{x0 + n // 7 * p:g}" y="{y0 - 12}" font-size="16">{MONTHS[day.month - 1]}</text>'
-    for r, name in ((1, "lun"), (3, "mer"), (5, "ven")):
+    for r, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         labels += f'<text class="m" x="40" y="{y0 + r * p + 13:g}" font-size="16">{name}</text>'
     css = [loop("c", "transform:translateY(-60px)"), loop("k", ""),
            "@keyframes scan{0%,9%,100%{opacity:1}4%{opacity:.35}}.s{animation:scan 6s infinite backwards}",
            ".n{animation:in .6s 1.4s backwards}"]
-    body = [title("contributions", "une année de carrés"), labels]
+    body = [title("contributions", "a year in squares"), labels]
     for c, items in sorted(cols.items()):
         by = {}
         for r, level in items:
@@ -295,22 +295,22 @@ def year(d):
         if lit:
             body.append(f'<g class="c" style="animation-delay:{.3 + c * .03:.2f}s"><g class="s" style="animation-delay:{3 + c * .05:.2f}s">{lit}</g></g>')
     body.append(f'<path class="k" style="animation-delay:1.8s" fill="none" stroke="#fff" stroke-width="2" d="{cells(ring, p, 16)}"/>')
-    fmt = lambda day: f"{day.day} {MONTHS[day.month - 1]}"
-    plural = lambda n: f"{n} jour{'s' if n > 1 else ''}"
+    fmt = lambda day: f"{MONTHS[day.month - 1]} {day.day}"
+    plural = lambda n: f"{n} day{'' if n == 1 else 's'}"
     span = ""
     if best:
         a, b = best[0], best[-1]
-        span = f" : {a.day} - {fmt(b)}" if a.month == b.month else f" : {fmt(a)} - {fmt(b)}"
-    side = [(str(total), "en un an", ACCENT), (plural(now), "série en cours", TEXT),
-            (plural(len(best)), "record" + span, TEXT)]
+        span = f": {fmt(a)} - {b.day}" if a.month == b.month else f": {fmt(a)} - {fmt(b)}"
+    side = [(str(total), "in the last year", ACCENT), (plural(now), "current streak", TEXT),
+            (plural(len(best)), "longest" + span, TEXT)]
     for i, (big, small, color) in enumerate(side):
         body.append(f'<g class="n"><text x="988" y="{62 + i * 68}" font-size="27" font-weight="700" style="fill:{color}">{big}</text>'
                     f'<text class="m" x="988" y="{85 + i * 68}" font-size="16">{small}</text></g>')
-    svg("year", 1200, 256, f"{total} contributions en un an", "\n".join(css), "\n".join(body), (84, 960))
+    svg("year", 1200, 256, f"{total} contributions in the last year", "\n".join(css), "\n".join(body), (84, 960))
 
 
 def projects():
-    svg("projects", 1200, 88, "Projets", "", title("projets", "gh repo list"))
+    svg("projects", 1200, 88, "Projects", "", title("projects", "gh repo list"))
     for k, (slug, name, desc, tech, icon) in enumerate(PROJECTS):
         css = (loop("b", "transform:translate(var(--x),var(--y))", 14 + k) + ".t{animation:in .6s .9s backwards}"
                "@keyframes p{0%,14%,100%{opacity:1}7%{opacity:.4}}.p{animation:p 5s infinite backwards}")
@@ -328,7 +328,7 @@ def projects():
         lines = "".join(f'<text x="186" y="{102 + i * 28}" font-size="19">{html.escape(d)}</text>' for i, d in enumerate(desc))
         body.append(f'<g class="t"><text x="186" y="64" font-size="28" font-weight="700" style="fill:{ACCENT}">{name}</text>'
                     f'{lines}<text class="m" x="186" y="168" font-size="18">{tech}</text></g>')
-        svg(slug, 590, 208, f"{name} : {' '.join(desc)}", css, "\n".join(body), (32, 158))
+        svg(slug, 590, 208, f"{name}: {' '.join(desc)}", css, "\n".join(body), (32, 158))
 
 
 def stack():
@@ -342,7 +342,7 @@ def stack():
         body.append(f'<g class="u" style="animation-delay:{.2 + i * .07:.2f}s"><rect x="{x}" y="{y}" width="154" height="120" rx="8" fill="{EMPTY}"/>'
                     f'<path class="i" style="--c:{hue((x - 40) / 966, 4)};animation-delay:{2 + i * .15:.2f}s" transform="translate({x + 55} {y + 20}) scale(1.833)" d="{icons[icon]}"/>'
                     f'<text x="{x + 77}" y="{y + 98}" font-size="19" font-weight="700" text-anchor="middle">{name}</text></g>')
-    svg("stack", 1200, 368, "Stack : " + ", ".join(n for _, n in STACK), css, "\n".join(body))
+    svg("stack", 1200, 368, "Stack: " + ", ".join(n for _, n in STACK), css, "\n".join(body))
 
 
 def push(d):
@@ -353,7 +353,7 @@ def push(d):
     for i in range(44):
         shade = hue(i / 43)
         body.append(f'<path class="x" style="animation-delay:{1 + i * .045:.2f}s" fill="{shade}" d="{cells([(40 + i * 19, 122)], 1, 16)}"/>')
-    body.append(f'<text class="e" x="1160" y="137" font-size="20" text-anchor="end" style="fill:{hue(1, 4)}">À bientôt !</text>')
+    body.append(f'<text class="e" x="1160" y="137" font-size="20" text-anchor="end" style="fill:{hue(1, 4)}">See you around!</text>')
     svg("push", 1200, 172, "git push origin main", css, "\n".join(body))
 
 
