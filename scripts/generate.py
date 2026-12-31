@@ -271,30 +271,31 @@ def year(d):
     first = min(days)
     first -= dt.timedelta(days=(first.weekday() + 1) % 7)
     p, x0, y0 = 16.6, 84, 112
-    cols, labels, ring = {}, "", []
+    cols, labels = {}, ""
     for day, level in sorted(days.items()):
         n = (day - first).days
-        cols.setdefault(n // 7, []).append((n % 7, level))
-        if day in best:
-            ring.append((x0 + n // 7 * p - 1, y0 + n % 7 * p - 1))
+        cols.setdefault(n // 7, []).append((n % 7, level, day in best))
         if day.day <= 7 and n % 7 == 0 and n // 7 < 51:
             labels += f'<text class="m" x="{x0 + n // 7 * p:g}" y="{y0 - 12}" font-size="16">{MONTHS[day.month - 1]}</text>'
     for r, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         labels += f'<text class="m" x="40" y="{y0 + r * p + 13:g}" font-size="16">{name}</text>'
-    css = [loop("c", "transform:translateY(-60px)"), loop("k", ""),
+    css = [loop("c", "transform:scale(0)"), ".c{transform-box:fill-box;transform-origin:center}",
            "@keyframes scan{0%,9%,100%{opacity:1}4%{opacity:.35}}.s{animation:scan 6s infinite backwards}",
            ".n{animation:in .6s 1.4s backwards}"]
     body = [title("contributions", "a year in squares"), labels]
+    # La grille vide reste complète ; les cases s'allument par-dessus, sans se déplacer.
+    grid = [(x0 + c * p, y0 + r * p) for c, items in sorted(cols.items()) for r, _, _ in items]
+    body.append(f'<path fill="{EMPTY}" d="{cells(grid, p, 14)}"/>')
     for c, items in sorted(cols.items()):
-        by = {}
-        for r, level in items:
-            by.setdefault(level, []).append((x0 + c * p, y0 + r * p))
-        off = cells(by.pop(0, []), p, 14)
-        lit = "".join(f'<path fill="{SHADES[l]}" d="{cells(pts, p, 14)}"/>' for l, pts in sorted(by.items()))
-        body.append(f'<path fill="{EMPTY}" d="{off}"/>' if off else "")
+        lit = ""
+        for r, level, record in items:
+            if level:
+                x, y = x0 + c * p, y0 + r * p
+                ring = f'<path fill="#fff" d="{cells([(x - 2, y - 2)], p, 18)}"/>' if record else ""
+                lit += (f'<g class="c" style="animation-delay:{.3 + c * .03 + r * .05:.2f}s">{ring}'
+                        f'<path fill="{SHADES[level]}" d="{cells([(x, y)], p, 14)}"/></g>')
         if lit:
-            body.append(f'<g class="c" style="animation-delay:{.3 + c * .03:.2f}s"><g class="s" style="animation-delay:{3 + c * .05:.2f}s">{lit}</g></g>')
-    body.append(f'<path class="k" style="animation-delay:1.8s" fill="none" stroke="#fff" stroke-width="2" d="{cells(ring, p, 16)}"/>')
+            body.append(f'<g class="s" style="animation-delay:{3 + c * .05:.2f}s">{lit}</g>')
     fmt = lambda day: f"{MONTHS[day.month - 1]} {day.day}"
     plural = lambda n: f"{n} day{'' if n == 1 else 's'}"
     span = ""
